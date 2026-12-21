@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+    .calculator { width: 320px; background: #0f2027; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 30px rgba(0,0,0,0.2); }
+    .screen { padding: 24px 20px; text-align: right; color: #fff; background: #162b34; min-height: 110px; display: flex; flex-direction: column; justify-content: flex-end; word-wrap: break-word; }
+    .screen p { color: #9fb7c4; font-size: 1rem; margin-bottom: 6px; min-height: 22px; }
+    .screen h1 { font-size: 2.2rem; font-weight: 600; }
+    .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 16px; }
+    button { padding: 18px; font-size: 1.2rem; font-weight: 600; border: none; border-radius: 10px; background: #203a43; color: #fff; cursor: pointer; transition: opacity 0.15s, transform 0.1s; }
+    button:hover { opacity: 0.85; }
+    button:active { transform: scale(0.95); }
+    button.orange { background: #f59e0b; color: #fff; }
+    .footer-bar { margin-top: 20px; text-align: center; }
+    .footer-bar p { color: #203a43; font-weight: 600; margin-bottom: 8px; }
+    .footer-bar a { color: #fff; text-decoration: none; padding: 8px 18px; background: #2c5364; border-radius: 6px; font-weight: 600; display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="screen">
+      <p id="history"></p>
+      <h1 id="display">0</h1>
+    </div>
+    <div class="buttons">
+      <button onclick="backspace()">⌫</button>
+      <button onclick="clearAll()">AC</button>
+      <button onclick="percent()">%</button>
+      <button class="orange" onclick="appendOp('/')">/</button>
+      <button onclick="appendNum('7')">7</button>
+      <button onclick="appendNum('8')">8</button>
+      <button onclick="appendNum('9')">9</button>
+      <button class="orange" onclick="appendOp('*')">*</button>
+      <button onclick="appendNum('4')">4</button>
+      <button onclick="appendNum('5')">5</button>
+      <button onclick="appendNum('6')">6</button>
+      <button class="orange" onclick="appendOp('-')">-</button>
+      <button onclick="appendNum('1')">1</button>
+      <button onclick="appendNum('2')">2</button>
+      <button onclick="appendNum('3')">3</button>
+      <button class="orange" onclick="appendOp('+')">+</button>
+      <button onclick="toggleSign()">+/-</button>
+      <button onclick="appendNum('0')">0</button>
+      <button onclick="appendDot()">.</button>
+      <button class="orange" onclick="calculate()">=</button>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <p>Thank You For Visiting Us!!!</p>
+    <a href="main.html">Main Page</a>
+  </div>
+
+  <script>
+    const displayEl = document.getElementById('display');
+    const historyEl = document.getElementById('history');
+    let current = '0';
+    let expression = '';
+    let justEvaluated = false;
+
+    function updateScreen() {
+      displayEl.textContent = current;
+      historyEl.textContent = expression;
+    }
+
+    function appendNum(num) {
+      if (justEvaluated) {
+        current = num;
+        expression = '';
+        justEvaluated = false;
+      } else {
+        current = current === '0' ? num : current + num;
+      }
+      updateScreen();
+    }
+
+    function appendDot() {
+      if (justEvaluated) {
+        current = '0.';
+        expression = '';
+        justEvaluated = false;
+      } else if (!current.includes('.')) {
+        current += '.';
+      }
+      updateScreen();
+    }
+
+    function appendOp(op) {
+      if (justEvaluated) {
+        expression = current + ' ' + op + ' ';
+        justEvaluated = false;
+      } else {
+        expression += current + ' ' + op + ' ';
+      }
+      current = '0';
+      updateScreen();
+    }
+
+    function clearAll() {
+      current = '0';
+      expression = '';
+      justEvaluated = false;
+      updateScreen();
+    }
+
+    function backspace() {
+      if (justEvaluated) return;
+      current = current.length > 1 ? current.slice(0, -1) : '0';
+      updateScreen();
+    }
+
+    function toggleSign() {
+      if (current === '0') return;
+      current = current.startsWith('-') ? current.slice(1) : '-' + current;
+      updateScreen();
+    }
+
+    function percent() {
+      current = String(parseFloat(current) / 100);
+      updateScreen();
+    }
+
+    function calculate() {
+      if (!expression && !justEvaluated) return;
+      const fullExpr = expression + current;
+      try {
+        const result = Function('"use strict"; return (' + fullExpr + ')')();
+        historyEl.textContent = fullExpr.replace(/\*/g, '×').replace(/\//g, '÷') + ' =';
+        current = Number.isFinite(result) ? String(parseFloat(result.toFixed(8))) : 'Error';
+        expression = '';
+        justEvaluated = true;
+        displayEl.textContent = current;
+      } catch {
+        current = 'Error';
+        expression = '';
+        justEvaluated = true;
+        updateScreen();
+      }
+    }
+  </script>
+</body>
+</html>

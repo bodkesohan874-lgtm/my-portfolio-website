@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Symbiosis Junior College - Table Layout</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #222; padding: 20px; line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 20px; vertical-align: top; }
+    .header-row { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: #fff; text-align: left; }
+    .header-row img { vertical-align: middle; background: #fff; border-radius: 8px; padding: 4px; margin-right: 14px; }
+    .nav-row { background: #eef2f6; border-bottom: 1px solid #d1d5db; padding: 12px 20px; }
+    .nav-row a { color: #203a43; text-decoration: none; font-weight: 600; margin: 0 8px; }
+    .sidebar { background: #f9fafb; border-left: 1px solid #e5e7eb; width: 220px; }
+    .sidebar ul { list-style: disc; padding-left: 20px; }
+    .sidebar li { margin-bottom: 8px; }
+    .sidebar a { color: #1d4ed8; text-decoration: none; font-weight: 500; }
+    .copyright { background: #203a43; color: #d0e2eb; text-align: center; padding: 12px; font-size: 0.9rem; }
+    footer { background: #0f2027; color: #fff; text-align: center; padding: 16px; }
+    footer a { color: #fff; text-decoration: none; display: inline-block; margin-top: 8px; padding: 8px 18px; background: #2c5364; border-radius: 6px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <table>
+      <tr><th colspan="2" class="header-row"><img src="logo.png" height="50" width="50" alt="Logo"><span style="font-size: 1.5rem; vertical-align: middle;">SYMBIOSIS JUNIOR COLLEGE</span></th></tr>
+      <tr><td colspan="2" class="nav-row"><a href="about.html">About Us</a> | <a href="courses.html">Courses</a> | <a href="faculties.html">Faculties</a> | <a href="students.html">Students</a> | <a href="contact.html">Contact Us</a></td></tr>
+      <tr>
+        <td style="text-align: justify;">Symbiosis Open Education Society (SOES) was established to promote vocational, skill based education and open & distance learning. SOES has four constituent units under its aegis – Symbiosis Centre for Distance Learning (SCDL), Symbiosis Vocational Junior College, Symbiosis Community College and Symbiosis Institute of Skill Development. SCDL was established in 1994 with the objective of “Reaching the Unreached”.<br><br>Taking forward the legacy of providing quality education for over 3 decades, Symbiosis Open Education Society has established Symbiosis Junior College of Arts, Science, and Commerce.<br><br>Symbiosis Open Education Society and Indian Institute of Company Secretaries Pune signed a joint agreement to set up the first study center at SJC in PCMC.</td>
+        <td class="sidebar"><ul><li><a href="about.html">About Us</a></li><li><a href="courses.html">Courses</a></li><li><a href="faculties.html">Faculties</a></li><li><a href="students.html">Students</a></li><li><a href="contact.html">Contact Us</a></li></ul></td>
+      </tr>
+      <tr><td colspan="2" class="copyright">@copyright sitename 2018.</td></tr>
+    </table>
+    <footer><p>Thank You For Visiting Us!!!</p><a href="main.html">Main Page</a></footer>
+  </div>
+</body>
+</html>

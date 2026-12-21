@@ -1,0 +1,29 @@
+body{
+    background:lightblue;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100%;
+    flex-direction: column;
+}
+.doraemon{
+    width:300px;
+    height:450px;
+    position:relative;
+}
+.head{
+    width:170px;
+    position:absolute;
+    top:0;
+    left:65px;
+    transition:1s;
+}
+.head:hover{
+    transform:rotate(360deg);
+}
+.body{
+    width:200px;
+    position:absolute;
+    top:120px;
+    left:50px;;
+}
